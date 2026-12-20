@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAAO প্রশিক্ষণ হাব — কৃষি প্রশিক্ষণ পোর্টাল</title>
+<meta name="description" content="এসএও ও কৃষকদের জন্য সমন্বিত কৃষি প্রশিক্ষণ হাব — রোগ নির্ণয়, বালাইনাশক আইন, মাটি ও সার, নার্সারি নির্দেশিকা।">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --green:#166534; --green-dark:#14532d; --green-lite:#f0f9f1;
+  --gold:#b45309; --ink:#1f2937; --mut:#6b7280;
+  --card:#ffffff; --line:#e5e7eb;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans Bengali','Noto Sans',Segoe UI,system-ui,sans-serif;
+  color:var(--ink); background:#f6f8f6; line-height:1.65;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(14px,3vw,28px)}
+a{color:var(--green);text-underline-offset:3px}
+/* ---------- header ---------- */
+header{
+  background:linear-gradient(135deg,var(--green-dark),var(--green) 70%,#15803d);
+  color:#fff;padding:clamp(22px,5vw,44px) 0 clamp(18px,4vw,30px);
+}
+header .kicker{font-size:clamp(.72rem,2.2vw,.85rem);letter-spacing:.14em;text-transform:uppercase;color:#bbf7d0;font-weight:600}
+header h1{font-size:clamp(1.5rem,5.4vw,2.6rem);line-height:1.25;margin:.35em 0 .2em;font-weight:700}
+header .sub{font-size:clamp(.9rem,2.8vw,1.08rem);color:#dcfce7;max-width:44em}
+header .meta{margin-top:.9em;font-size:clamp(.72rem,2.2vw,.85rem);color:#bbf7d0}
+header .meta span{display:inline-block;margin-right:1.2em}
+.badge-row{display:flex;flex-wrap:wrap;gap:.5em;margin-top:1.1em}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.28em .85em;font-size:clamp(.68rem,2vw,.8rem)}
+/* ---------- sections ---------- */
+section{padding:clamp(20px,4vw,36px) 0}
+h2{font-size:clamp(1.15rem,3.6vw,1.55rem);color:var(--green-dark);margin-bottom:.3em}
+.lead{color:var(--mut);font-size:clamp(.88rem,2.6vw,1rem);max-width:52em;margin-bottom:1.4em}
+/* ---------- module cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(12px,2.4vw,20px)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,20px);
+  display:flex;flex-direction:column;gap:.5em;box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+.card .num{font-size:.72rem;font-weight:700;color:var(--gold);letter-spacing:.12em}
+.card h3{font-size:clamp(1.02rem,3vw,1.18rem);color:var(--green-dark)}
+.card .en{font-size:.8rem;color:var(--mut);font-weight:600}
+.card p{font-size:clamp(.84rem,2.5vw,.94rem);color:#374151;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.4em;margin:.2em 0 .4em}
+.tag{background:var(--green-lite);color:var(--green-dark);border:1px solid #d1e7d5;border-radius:999px;padding:.12em .6em;font-size:.7rem}
+.status{font-size:.72rem;font-weight:700}
+.status.live{color:#15803d}.status.beta{color:var(--gold)}.status.draft{color:#9ca3af}
+.btns{display:flex;flex-wrap:wrap;gap:.5em;margin-top:.5em}
+.btn{
+  display:inline-block;text-decoration:none;border-radius:9px;padding:.5em 1em;
+  font-size:clamp(.8rem,2.4vw,.9rem);font-weight:700;border:1.5px solid var(--green);cursor:pointer;
+}
+.btn.main{background:var(--green);color:#fff}
+.btn.main:hover{background:var(--green-dark)}
+.btn.ghost{background:#fff;color:var(--green)}
+.btn.ghost:hover{background:var(--green-lite)}
+.btn.download{border-color:#92400e;background:#fffbeb;color:#92400e}
+.btn.download:hover{background:#fef3c7}
+.card .host{font-size:.68rem;color:#9ca3af;margin-top:.2em;word-break:break-all}
+/* ---------- audience paths ---------- */
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(10px,2vw,16px)}
+.path{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:10px;padding:14px 16px}
+.path h3{font-size:clamp(.95rem,2.8vw,1.05rem);color:var(--green-dark);margin-bottom:.35em}
+.path ol{margin-left:1.1em;font-size:clamp(.8rem,2.4vw,.9rem);color:#374151}
+.path ol li{margin:.18em 0}
+/* ---------- documents table ---------- */
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:clamp(.78rem,2.3vw,.9rem)}
+th,td{padding:.6em .8em;text-align:left;border-bottom:1px solid #f0f2f0;vertical-align:top}
+th{background:var(--green-lite);color:var(--green-dark);font-size:.78rem;white-space:nowrap}
+td a{word-break:break-all}
+td .file{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem;color:#6b7280}
+td .desc{display:block;color:#6b7280;font-size:.74rem;margin-top:.15em}
+tr:last-child td{border-bottom:none}
+/* ---------- info / footer ---------- */
+.infobox{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:clamp(12px,3vw,18px);font-size:clamp(.8rem,2.4vw,.92rem)}
+.infobox b{color:#92400e}
+footer{background:var(--green-dark);color:#d1fae5;padding:clamp(18px,4vw,30px) 0;margin-top:2em;font-size:clamp(.74rem,2.2vw,.86rem)}
+footer a{color:#a7f3d0}
+.stack{display:flex;flex-wrap:wrap;gap:1em;margin-top:.6em}
+@media(max-width:640px){
+  .grid{grid-template-columns:1fr}
+  header .meta span{display:block;margin:.15em 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">SAAO Training Hub · কৃষি সম্প্রসারণ প্রশিক্ষণ</div>
+    <h1>এসএও ও কৃষকের সমন্বিত প্রশিক্ষণ হাব</h1>
+    <p class="sub">রোগ নির্ণয়, বালাইনাশক আইন, মাটি ও সার, নার্সারি নির্দেশিকা ও মিডিয়া লাইব্রেরি — সব মডিউল এক জায়গায়। প্রতিটি কার্ড সরাসরি লাইভ অ্যাপে নিয়ে যায়; কোনো লগইন বা API key লাগে না।</p>
+    <div class="meta">
+      <span>ডেভেলপার: মো. আবু মনিরুজ্জামান (মিঠুন), উপ-পরিচালক (উদ্যান), ডিএই কুড়িগ্রাম</span>
+      <span>সংস্করণ ১.০ · ডিসেম্বর ২০২৬</span>
+      <span>লাইভ URL: moniruzjaman.github.io/training-hub-v1</span>
+    </div>
+    <div class="badge-row">
+      <span class="badge">০ API key — সম্পূর্ণ স্ট্যাটিক</span>
+      <span class="badge">বাংলা-প্রথম ও মোবাইল-প্রথম</span>
+      <span class="badge">অফলাইন-বান্ধব লিংক</span>
+      <span class="badge">GitHub Pages হোস্টিং</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="modules">
+  <h2>প্রশিক্ষণ মডিউল</h2>
+  <p class="lead">প্রতিটি মডিউল ইতিমধ্যে লাইভ একটি অ্যাপ/PWA — হাব শুধু সেগুলোতে সরাসরি গাইড করে (Blueprint: “discovery &amp; sequencing, not re-implementation”)। কার্ডে ক্লিক করলেই মূল অ্যাপ খুলবে।</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="num">মডিউল ০১</div>
+      <h3>ফসলের স্বাস্থ্য ও রোগ নির্ণয়</h3>
+      <div class="en">Crop Health &amp; IPM — CABI Diagnosis</div>
+      <p>গাইডেড রোগ নির্ণয় ধাপ, কারণগোষ্ঠী ট্রায়াজ, ভিজ্যুয়াল ফিল্ড গাইড (১০৮ ছবি) ও প্রশিক্ষণ গেম — CABI সমন্বিত ডায়াগনোসিস অ্যাপে।</p>
+      <div class="tags"><span class="tag">SAAO</span><span class="tag">উদ্যান কর্মী</span><span class="tag">কৃষক</span><span class="tag">গেম</span><span class="tag">অফলাইন</span></div>
+      <span class="status live">● লাইভ</span>
+      <div class="btns">
+        <a class="btn main" href="https://cabi.krishiai.live/" target="_blank" rel="noopener">অ্যাপ খুলুন</a>
+        <a class="btn ghost" href="https://moniruzjaman.github.io/diagnostic-field-guide/handbook.pdf" target="_blank" rel="noopener">ফিল্ড গাইড PDF</a>
+      </div>
+      <div class="host">cabi.krishiai.live</div>
+    </article>
+
+    <article class="card">
+      <div class="num">মডিউল ০২</div>
+      <h3>বালাইনাশক নিরাপদ ব্যবহার ও আইন</h3>
+      <div class="en">Pesticide Stewardship &amp; Legislation</div>
+      <p>বালাইনাশক আইন ২০১৮-এর ৩৬ ধারা, ভেজাল চেনার ৫-ধাপ চেকলিস্ট, IRAC MoA রোটেশন ও নিবন্ধিত কীটনাশক ডেটাবেস — PesticideNext পোর্টালে।</p>
+      <div class="tags"><span class="tag">SAAO</span><span class="tag">উদ্যান কর্মী</span><span class="tag">খুচরা বিক্রেতা</span><span class="tag">IRAC MoA</span></div>
+      <span class="status live">● লাইভ</span>
+      <div class="btns">
+        <a class="btn main" href="https://pesticide.krishiai.live/" target="_blank" rel="noopener">অ্যাপ খুলুন</a>
+        <a class="btn download" href="https://pesticideact2018.vercel.app/decks/Balainashok_Ain_2018_Pictorial_Guide.pptx" target="_blank" rel="noopener">ডেক PPTX (৫৬ স্লাইড)</a>
+        <a class="btn ghost" href="https://pesticide.krishiai.live/downloads/MoA_Rotation_Guide_IRAC.pdf" target="_blank" rel="noopener">MoA রোটেশন PDF</a>
+      </div>
+      <div class="host">pesticide.krishiai.live</div>
+    </article>
+
+    <article class="card">
+      <div class="num">মডিউল ০৩</div>
+      <h3>মাটির স্বাস্থ্য ও সার ব্যবস্থাপনা</h3>
+      <div class="en">Soil Health &amp; Fertilizer — FRG 2024</div>
+      <p>কৃষি বিষয়ক মন্ত্রণালয়ের FRG ২০২৪ সার নির্দেশিকা — ৪২ স্লাইডের ভিজ্যুয়াল হ্যান্ডবুক, ফসলভিত্তিক সারের হার ও অফলাইন PWA।</p>
+      <div class="tags"><span class="tag">SAAO</span><span class="tag">কৃষক</span><span class="tag">FRG 2024</span><span class="tag">PWA</span></div>
+      <span class="status live">● লাইভ</span>
+      <div class="btns">
+        <a class="btn main" href="https://moniruzjaman.github.io/fertilizer-handbook-2024/" target="_blank" rel="noopener">হ্যান্ডবুক PWA</a>
+        <a class="btn ghost" href="https://moniruzjaman.github.io/frg-2024-ebook/" target="_blank" rel="noopener">FRG ইবুক</a>
+        <a class="btn download" href="https://moniruzjaman.github.io/fertilizer-handbook-2024/slides/FRG-2024-Visual-Handbook.pdf" target="_blank" rel="noopener">স্লাইড PDF</a>
+      </div>
+      <div class="host">moniruzjaman.github.io/fertilizer-handbook-2024</div>
+    </article>
+
+    <article class="card">
+      <div class="num">মডিউল ০৪</div>
+      <h3>নার্সারি ব্যবস্থাপনা ও পরিদর্শন</h3>
+      <div class="en">Nursery Management &amp; Inspection — 2008 Guidelines</div>
+      <p>জাতীয় নার্সারি নির্দেশিকা ২০০৮ — বাংলাদেশ গেজেটের মূল ধারা ১–১১, নিবন্ধন ফরম ও পরিদর্শন চেকলিস্ট; অডিও (TTS) সহ ইবুক।</p>
+      <div class="tags"><span class="tag">SAAO</span><span class="tag">উদ্যান কর্মী</span><span class="tag">গেজেট</span><span class="tag">TTS</span></div>
+      <span class="status live">● লাইভ</span>
+      <div class="btns">
+        <a class="btn main" href="https://moniruzjaman.github.io/nursery-guidelines-2008/" target="_blank" rel="noopener">ইবুক খুলুন</a>
+        <a class="btn ghost" href="https://moniruzjaman.github.io/nursery-guidelines-2008/assets/ebook.pdf" target="_blank" rel="noopener">PDF (গেজেট)</a>
+        <a class="btn ghost" href="https://moniruzjaman.github.io/nursery-guidelines-2008/assets/slides.pdf" target="_blank" rel="noopener">সারসংক্ষেপ স্লাইড</a>
+      </div>
+      <div class="host">moniruzjaman.github.io/nursery-guidelines-2008</div>
+    </article>
+
+    <article class="card">
+      <div class="num">মডিউল ০৫</div>
+      <h3>মিডিয়া ও রেফারেন্স লাইব্রেরি</h3>
+      <div class="en">Training Media &amp; Reference Library</div>
+      <p>প্রশিক্ষণ সেশনের রেকর্ডিং, স্লাইড PDF, ডেক ও পোস্টার — Drive-ভিত্তিক লাইব্রেরি প্যাটার্নে (soil-media-portal files.json)।</p>
+      <div class="tags"><span class="tag">SAAO</span><span class="tag">প্রশিক্ষক</span><span class="tag">কৃষক</span><span class="tag">মিডিয়া</span></div>
+      <span class="status beta">● আংশিক</span>
+      <div class="btns">
+        <a class="btn ghost" href="https://pesticideact2018.vercel.app/" target="_blank" rel="noopener">ডেক ও ডাউনলোড সেন্টার</a>
+        <a class="btn download" href="https://pesticide.krishiai.live/downloads/IRAC_MoA_Brochure_v11.5.pdf" target="_blank" rel="noopener">IRAC ব্রোশিওর</a>
+      </div>
+      <div class="host">স্ট্যাটিক ডাউনলোড · Drive-সিঙ্ক পর্যায় ৪-এ</div>
+    </article>
+
+    <article class="card">
+      <div class="num">মডিউল ০৬</div>
+      <h3>কৃষকের স্বশিক্ষা</h3>
+      <div class="en">Farmer Self-Learning</div>
+      <p>কৃষকের জন্য সহজ বাংলা স্ব-শেখা পথ — রোগ চেনা, নিরাপদ সেচ ও সার, নার্সারি থেকে চারা কেনা; প্রতিটি ধাপ কম শব্দে, মোবাইলে।</p>
+      <div class="tags"><span class="tag">কৃষক</span><span class="tag">স্বশিক্ষা</span><span class="tag">মোবাইল</span></div>
+      <span class="status draft">● খসড়া</span>
+      <div class="btns">
+        <a class="btn ghost" href="https://cabi.krishiai.live/" target="_blank" rel="noopener">রোগ নির্ণয় শুরু করুন</a>
+      </div>
+      <div class="host">নির্বাচিত পথ নিচের “কৃষকের পথ”-এ</div>
+    </article>
+
+  </div>
+</section>
+
+<section id="paths">
+  <h2>দর্শকভিত্তিক শেখার পথ</h2>
+  <p class="lead">প্রথম ব্যাচ অগ্রাধিকার: SAAO (Stage-1 অনুমোদন বাকি)। নিচের পথগুলো মডিউল কার্ডের সংক্ষিপ্ত সংস্করণ।</p>
+  <div class="paths">
+    <div class="path">
+      <h3>এসএও (SAAO) — ৪ ধাপ</h3>
+      <ol>
+        <li><a href="https://cabi.krishiai.live/" target="_blank" rel="noopener">ফসল রোগ নির্ণয়</a> — গাইডেড অনুশীলন</li>
+        <li><a href="https://pesticide.krishiai.live/" target="_blank" rel="noopener">বালাইনাশক আইন ও MoA</a></li>
+        <li><a href="https://moniruzjaman.github.io/fertilizer-handbook-2024/" target="_blank" rel="noopener">FRG ২০২৪ সার নির্দেশিকা</a></li>
+        <li><a href="https://moniruzjaman.github.io/nursery-guidelines-2008/" target="_blank" rel="noopener">নার্সারি পরিদর্শন প্রস্তুতি</a></li>
+      </ol>
+    </div>
+    <div class="path">
+      <h3>উদ্যান কর্মী — ৩ ধাপ</h3>
+      <ol>
+        <li><a href="https://cabi.krishiai.live/" target="_blank" rel="noopener">রোগ চেনা</a> — ফিল্ড গাইড সহ</li>
+        <li><a href="https://pesticide.krishiai.live/" target="_blank" rel="noopener">নিরাপদ কীটনাশক</a></li>
+        <li><a href="https://moniruzjaman.github.io/nursery-guidelines-2008/" target="_blank" rel="noopener">নার্সারি নির্দেশিকা</a></li>
+      </ol>
+    </div>
+    <div class="path">
+      <h3>কৃষক — ২ ধাপ</h3>
+      <ol>
+        <li><a href="https://cabi.krishiai.live/" target="_blank" rel="noopener">ফসলের সমস্যা নির্ণয়</a> — ছবি দিয়ে</li>
+        <li><a href="https://moniruzjaman.github.io/fertilizer-handbook-2024/" target="_blank" rel="noopener">সঠিক সারের হার</a> দেখুন</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="documents">
+  <h2>প্রসেস করা ডকুমেন্ট (লাইভ-লিংকসহ)</h2>
+  <p class="lead">Python দিয়ে (python-pptx / PyMuPDF / python-docx) প্রতিটি ডকুমেন্টের প্রাসঙ্গিক স্লাইড/পৃষ্ঠায় সরাসরি লাইভ URL বসানো হয়েছে — ক্লিক করলেই মডিউল অ্যাপ খুলবে। এগুলো হাব-সহ ডিস্ট্রিবিউশনের জন্য।</p>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>ডকুমেন্ট</th><th>মডিউল</th><th>লাইভ লিংক বসানো হয়েছে</th><th>ফাইল</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>বালাইনাশক আইন ২০১৮ — পিক্টোরিয়াল ডেক</b><span class="desc">৫৬ স্লাইড · ৭ অধ্যায়</span></td>
+          <td>০২</td>
+          <td>স্লাইড ২ (সূচি) ও ৫৬ (সমাপনী) — ৬টি ক্লিকযোগ্য লিংক</td>
+          <td class="file">…/Balainashok_Ain_2018_Pictorial_Guide_live-links.pptx</td>
+        </tr>
+        <tr>
+          <td><b>খুচরা বিক্রেতার ফিল্ড গাইড ডেক</b><span class="desc">৪৭ স্লাইড</span></td>
+          <td>০২</td>
+          <td>স্লাইড ১ (শিরোনাম) ও ৪৭ (সমাপ্তি) — ৬টি ক্লিকযোগ্য লিংক</td>
+          <td class="file">…/Balainashok_Ain_2018_Khuchra_Bikreta_Guide_live-links.pptx</td>
+        </tr>
+        <tr>
+          <td><b>নার্সারি নির্দেশিকা — গেজেট ইবুক</b><span class="desc">২৭ পৃষ্ঠা</span></td>
+          <td>০৪</td>
+          <td>শেষ পৃষ্ঠায় লিংক-পৃষ্ঠা (৬ লিংক)</td>
+          <td class="file">…/nursery-guidelines-2008_ebook_live-links.pdf</td>
+        </tr>
+        <tr>
+          <td><b>নার্সারি সারসংক্ষেপ স্লাইড</b><span class="desc">১২ পৃষ্ঠা</span></td>
+          <td>০৪</td>
+          <td>শেষ পৃষ্ঠায় লিংক-পৃষ্ঠা (৬ লিংক)</td>
+          <td class="file">…/nursery-guidelines-2008_slides_live-links.pdf</td>
+        </tr>
+        <tr>
+          <td><b>FRG ২০২৪ ভিজ্যুয়াল হ্যান্ডবুক</b><span class="desc">৪২ পৃষ্ঠা</span></td>
+          <td>০৩</td>
+          <td>শেষ পৃষ্ঠায় লিংক-পৃষ্ঠা (৬ লিংক)</td>
+          <td class="file">…/FRG-2024-Visual-Handbook_live-links.pdf</td>
+        </tr>
+        <tr>
+          <td><b>উপসর্গের চিত্র হ্যান্ডবুক</b><span class="desc">৩০ পৃষ্ঠা · ১০৮ ছবি</span></td>
+          <td>০১</td>
+          <td>শেষ পৃষ্ঠায় লিংক-পৃষ্ঠা (৬ লিংক)</td>
+          <td class="file">…/diagnostic-field-guide_handbook_live-links.pdf</td>
+        </tr>
+        <tr>
+          <td><b>MoA রোটেশন গাইড (DOCX)</b><span class="desc">IRM/IRAC প্রয়াগ নির্দেশিকা</span></td>
+          <td>০২</td>
+          <td>§৪.৩ (অফলাইন সিঙ্ক) পরে ৩টি ইনলাইন লিংক + শেষে রেফারেন্স ব্লক</td>
+          <td class="file">…/MoA_Rotation_Guide_IRAC_live-links.docx</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lead" style="margin-top:1em">⬇ সব প্রসেসড ডকুমেন্ট অফলাইন ডিস্ট্রিবিউশনের জন্য একটি জিপে ডেলিভার করা হয়েছে (<code>saao-training-hub-v1-documents.zip</code>)। প্রতিটি ফাইলের লাইভ লিংক এখন এই হাবের আসল URL-এ নির্দেশ করে — <b>moniruzjaman.github.io/training-hub-v1</b> — তাই হাতে পাওয়া যেকোনো ডেক/হ্যান্ডবুক থেকেই ক্লিক করলে হাব ও মডিউল অ্যাপ খুলবে। পাইপলাইনটি রিপোর <code>scripts/embed_live_urls.py</code> দিয়ে যেকোনো সময় নতুন ডকুমেন্টে চালানো যায়।</p>
+</section>
+
+<section id="zero-key">
+  <h2>“০ API key” নিশ্চয়তা</h2>
+  <p class="lead">Blueprint-এর মতো portfolio-র verify-no-secrets প্যাটার্ন অনুসরণ করে এই হাব-এ কোনো key, token বা বাহ্যিক API কল নেই।</p>
+  <div class="infobox">
+    <b>পরীক্ষিত:</b> এই পৃষ্ঠায় কোনো JavaScript নেই, কোনো fetch()/XMLHttpRequest নেই, কোনো API endpoint নেই — শুধু স্ট্যাটিক HTML+CSS ও লাইভ মডিউল লিংক। সব মডিউল অ্যাপ নিজেদের হোস্টে চলে (GitHub Pages / Vercel, বিনামূল্যে টিয়ার)। ভবিষ্যৎ CI-তে <code>scripts/verify-no-secrets.mjs</code> গেট যোগ করুন (portfolio-র স্ক্রিপ্ট পোর্ট করে)।
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>SAAO Training Hub v1.0</b> — স্ট্যাটিক, বাংলা-প্রথম, শূন্য API key। হোস্টিং: GitHub Pages · <a href="https://moniruzjaman.github.io/training-hub-v1/" target="_blank" rel="noopener">moniruzjaman.github.io/training-hub-v1</a> · ভবিষ্যৎ কাস্টম ডোমেইন: training.krishiai.live (CNAME)</div>
+    <div class="stack">
+      <a href="https://pesticide.krishiai.live/" target="_blank" rel="noopener">বালাইনাশক</a>
+      <a href="https://cabi.krishiai.live/" target="_blank" rel="noopener">রোগ নির্ণয়</a>
+      <a href="https://moniruzjaman.github.io/fertilizer-handbook-2024/" target="_blank" rel="noopener">সার নির্দেশিকা</a>
+      <a href="https://moniruzjaman.github.io/nursery-guidelines-2008/" target="_blank" rel="noopener">নার্সারি</a>
+    </div>
+    <div style="margin-top:.8em">© ২০২৬ · মো. আবু মনিরুজ্জামান (মিঠুন), উপ-পরিচালক (উদ্যান), ডিএই কুড়িগ্রাম</div>
+  </div>
+</footer>
+
+</body>
+</html>
